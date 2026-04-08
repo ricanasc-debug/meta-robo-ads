@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Ads Pro | Gestão de Tráfego</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="bot"></i>
+                <span>META ROBO ADS PRO</span>
+            </div>
+            
+            <ul class="stepper">
+                <li class="step-item done" onclick="irPara(1)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 01</span>
+                        <span class="step-title">Diagnóstico 360°</span>
+                    </div>
+                </li>
+                <li class="step-item done" onclick="irPara(2)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 02</span>
+                        <span class="step-title">Plano de Tratamento</span>
+                    </div>
+                </li>
+                <li class="step-item done" onclick="irPara(3)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 03</span>
+                        <span class="step-title">Fábrica de Criativos</span>
+                    </div>
+                </li>
+                <li class="step-item active" onclick="irPara(4)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 04</span>
+                        <span class="step-title">Gestão de Tráfego</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border);">
+                <div class="nav-item" onclick="location.href='index.html'" style="display:flex; align-items:center; gap:10px; padding:1rem; cursor:pointer; color:var(--text-secondary);">
+                    <i data-lucide="home" style="width:18px;"></i>
+                    <span style="font-size:0.9rem;">ROADMAP</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+             <div id="global-context-bar" class="glass-card" style="display: flex; margin-bottom: 2rem; padding: 1rem; border-color: var(--accent-blue); background: rgba(0, 124, 240, 0.05);">
+                <div style="display: flex; gap: 30px; font-size: 0.9rem; align-items: center;">
+                    <span style="display:flex; align-items:center; gap:8px;"><i data-lucide="target" style="width:16px;"></i> NICHO: <b id="ctx-nicho">-</b></span>
+                    <span style="display:flex; align-items:center; gap:8px;"><i data-lucide="activity" style="width:16px;"></i> STATUS: <b id="ctx-verdict">-</b></span>
+                </div>
+            </div>
+
+            <header class="header">
+                <h1 style="font-family:'Outfit'; font-size:2.5rem; margin-bottom:0.5rem;">Gestão de Tráfego Estratégica</h1>
+                <p style="color:var(--text-secondary); font-size:1.1rem;">Lançando o "Remédio" no momento certo do tratamento.</p>
+            </header>
+
+            <div id="traffic-warning-box" class="glass-card" style="margin-bottom: 2rem; border-color: var(--accent-pink); display: none;">
+                <h4 style="color:var(--accent-pink);">⚠️ PARE! RISCO DETECTADO:</h4>
+                <p id="risk-msg" style="font-size:0.9rem; margin-top:5px;"></p>
+            </div>
+
+            <div class="traffic-form glass-card" style="max-width: 800px;">
+                <div class="form-group">
+                    <label>Orçamento Mensal (Total)</label>
+                    <input type="number" id="budget" placeholder="Ex: R$ 1500,00">
+                </div>
+                
+                <button class="btn-premium" onclick="gerarEstrategia()" style="margin-top:2rem; background: var(--gradient-linear); border:none; padding:1.2rem; border-radius:12px; color:white; font-weight:700; cursor:pointer; width:100%;">
+                    ESTRUTURAR CAMPANHA PRO 🚀
+                </button>
+            </div>
+
+            <div id="traffic_plan" style="display: none; margin-top: 3rem;">
+                 <h2 style="margin-bottom:1.5rem;">Estrutura do Funil (Andromeda IA)</h2>
+                 
+                 <div class="roadmap-traffic">
+                    <div class="glass-card" style="margin-bottom:1.5rem; border-left: 5px solid var(--accent-cyan);">
+                        <span class="badge" style="background:var(--accent-cyan);">FASE 01 - TOPO</span>
+                        <h4 id="step1" style="margin-top:10px;"></h4>
+                    </div>
+                    <div class="glass-card" style="margin-bottom:1.5rem; border-left: 5px solid var(--accent-blue);">
+                        <span class="badge" style="background:var(--accent-blue);">FASE 02 - MEIO/FUNDO</span>
+                        <h4 id="step2" style="margin-top:10px;"></h4>
+                    </div>
+                    <div class="glass-card" style="margin-bottom:1.5rem; border-color:var(--accent-pink);">
+                        <h4 id="pro_tip" style="color:var(--accent-pink);"></h4>
+                    </div>
+                 </div>
+
+                 <button class="btn-premium" onclick="roboEngine.completeStep(4); location.href='index.html';" style="margin-top: 3rem; background: var(--step-done); width: auto; padding: 1.2rem 3rem;">
+                    FINALIZAR TRATAMENTO ✅
+                 </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const state = roboEngine.state;
+            const score = state.projectData.diagnosis.score;
+            const warning = document.getElementById('traffic-warning-box');
+            const msg = document.getElementById('risk-msg');
+
+            if(score < 50) {
+                warning.style.display = 'block';
+                msg.innerText = "Sua saúde de perfil está abaixo de 50%. Rodar anúncios agora será como jogar água em um balde furado. Certifique-se de que o Plano de Tratamento (Passo 2) foi aplicado!";
+            }
+        });
+
+        function gerarEstrategia() {
+            const state = roboEngine.state;
+            const budget = document.getElementById('budget').value;
+            const score = state.projectData.diagnosis.score;
+
+            if(!budget || budget < 600) {
+                alert('Mestre, para um tratamento profissional, o orçamento mínimo é R$ 600/mês.');
+                return;
+            }
+
+            document.getElementById('traffic_plan').style.display = 'block';
+            const daily = (budget / 30).toFixed(2);
+
+            let s1 = "", s2 = "", tip = "";
+
+            if(score < 70) {
+                // Perfil precisa de autoridade/engajamento
+                s1 = "Campanha de <b>TRÁFEGO PARA O PERFIL</b> (Instagram Visit). Objetivo: Ganhar seguidores e prova social rápida.";
+                s2 = "Campanha de <b>VENDAS (WhatsApp)</b> com 30% da verba. Foco em clientes 'quentes'.";
+                tip = "PRO TIP: Use o 'CBO' nesta fase para deixar o Meta encontrar as pessoas mais propensas a seguir você.";
+            } else {
+                // Perfil está saudável, foco em escala
+                s1 = "Campanha de <b>VENDAS (Site/Catálogo)</b>. Objetivo: Conversão Direta.";
+                s2 = "Campanha de <b>REMARKETING</b> (DPA). Mostre o produto novamente para quem viu e não comprou.";
+                tip = "PRO TIP: Use a Estratégia de 'ABO' para testar os novos feitiços criados no Passo 3.";
+            }
+
+            document.getElementById('step1').innerHTML = s1;
+            document.getElementById('step2').innerHTML = s2;
+            document.getElementById('pro_tip').innerText = tip;
+
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

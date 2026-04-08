@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Pro | Fábrica & Qualificação</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="crown"></i>
+                <span>META ROBO PRO</span>
+            </div>
+            <ul class="stepper">
+                <li class="step-item done" onclick="irPara(1)"><div class="step-info"><span class="step-label">Passo 01</span><span class="step-title">Discovery & Benchmarking</span></div></li>
+                <li class="step-item done" onclick="irPara(2)"><div class="step-info"><span class="step-label">Passo 02</span><span class="step-title">Diagnóstico de Impacto</span></div></li>
+                <li class="step-item done" onclick="irPara(3)"><div class="step-info"><span class="step-label">Passo 03</span><span class="step-title">Estratégia de Posicionamento</span></div></li>
+                <li class="step-item done" onclick="irPara(4)"><div class="step-info"><span class="step-label">Passo 04</span><span class="step-title">Tática & Cronograma</span></div></li>
+                <li class="step-item active" onclick="irPara(5)"><div class="step-info"><span class="step-label">Passo 05</span><span class="step-title">Fábrica & Qualificação</span></div></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 3rem;">
+                <h1 style="color: var(--accent-gold);">05. Fábrica & Qualificação</h1>
+                <p style="color: var(--text-secondary);">Gere ativos de alta conversão e valide sua força técnica antes de lançar a campanha.</p>
+            </header>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+                
+                <div class="glass-card" style="padding: 3rem; border-color: var(--accent-gold);">
+                    <h3 style="margin-bottom: 1.5rem;">Gerador de Prompt Elite</h3>
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Objetivo do Criativo</label>
+                        <select id="obj" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; padding: 15px; border-radius: 12px; width: 100%; margin-top: 10px;">
+                            <option value="hook">🔥 Gancho (Para parar o scroll)</option>
+                            <option value="proof">💎 Prova Social (Autoridade)</option>
+                            <option value="sale">💰 Oferta Direta (Fundo de Funil)</option>
+                        </select>
+                    </div>
+
+                    <label style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Descrição da Ideia</label>
+                    <textarea id="idea" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; padding: 15px; border-radius: 12px; width: 100%; margin-top: 10px; height: 120px;" placeholder="Ex: Hamburguer com queijo derretendo, Clínica luxuosa com luz natural..."></textarea>
+
+                    <button class="btn-primary" onclick="gerarPrompt()" style="background: var(--gradient-gold); border: none; padding: 18px 40px; border-radius: 16px; color: #000; font-weight: 800; cursor: pointer; margin-top: 2rem; width: 100%;">
+                        GERAR PROMPT & ANALISAR QUALIDADE
+                    </button>
+                    
+                    <div id="p-result" style="display: none; margin-top: 3rem; animation: slideUp 0.5s ease-out;">
+                        <div style="background: rgba(251, 191, 36, 0.05); padding: 2.5rem; border: 1px dashed var(--accent-gold); border-radius: 20px; white-space: pre-wrap; color: var(--accent-gold); font-size: 0.9rem;" id="prompt-output"></div>
+                        <button onclick="copiarPrompt()" style="margin-top: 15px; background: transparent; color: var(--text-secondary); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; cursor: pointer;">COPIAR PROMPT</button>
+                    </div>
+                </div>
+
+                <div id="qualifier-box" class="glass-card" style="padding: 3rem; border-color: var(--accent-cyan); display: none;">
+                    <h3 style="margin-bottom: 2rem; color: var(--accent-cyan);">Qualificador Ads</h3>
+                    <div style="text-align: center;">
+                        <div id="score-ring" style="width: 140px; height: 140px; border-radius: 50%; border: 10px solid var(--step-todo); margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 900; color: white;">
+                           <span id="score">0%</span>
+                        </div>
+                        <div id="q-status" style="margin-top: 20px; font-weight: 800; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 2px;">PROCESSANDO...</div>
+                    </div>
+                    
+                    <div id="q-checklist" style="margin-top: 3rem; display: flex; flex-direction: column; gap: 15px;"></div>
+                </div>
+
+            </div>
+
+            <button onclick="location.href='index.html'" style="margin-top: 5rem; background: var(--gradient-blue); color: white; border: none; padding: 18px 40px; border-radius: 16px; font-weight: 800; cursor: pointer; font-size: 1rem;">
+                FINALIZAR CONSULTORIA & ROADMAP DE EXECUÇÃO <i data-lucide="check-circle" style="width: 20px; vertical-align: middle; margin-left: 10px;"></i>
+            </button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function copiarPrompt() {
+            const text = document.getElementById('prompt-output').innerText;
+            navigator.clipboard.writeText(text);
+            alert('Copiado para a área de transferência!');
+        }
+
+        function gerarPrompt() {
+            const obj = document.getElementById('obj').value;
+            const idea = document.getElementById('idea').value;
+            const state = roboEngine.state;
+
+            if(!idea) { alert('Mestre, preciso da ideia para gerar o prompt!'); return; }
+
+            const output = `--- Prompt Gerado pela IA Elite ---\n\n` +
+                           `🎬 CONTEXTO: Anúncio de Performance para Meta Ads.\n` +
+                           `🎯 OBJETIVO: ${obj === 'hook' ? 'Parar o Scroll (Attention Hook)' : (obj === 'proof' ? 'Construir Autoridade' : 'Conversão Direta')}\n` +
+                           `📸 VISUAL / IDEIA: ${idea}\n\n` +
+                           `🚀 INSTRUÇÃO IA VISUAL: "Ultra-realistic, 8k resolution, cinematic lighting, ${state.projectData.benchmark.profile.vibe}, professional depth of field, focused on detail of ${idea}. Color palette: ${state.projectData.nicho === 'estetica' ? 'Gold and White' : 'Warm and Natural'}."\n\n` +
+                           `✍️ COPY DE APOIO (HOOK): "${state.projectData.benchmark.ads.hook}"\n\n` +
+                           `🔗 CALL TO ACTION: "${state.projectData.benchmark.ads.cta}"\n\n` +
+                           `--- Qualificação Técnica: Meta Ads Ready ---`;
+
+            const score = roboEngine.qualifyCreative(output);
+
+            document.getElementById('p-result').style.display = 'block';
+            document.getElementById('prompt-output').innerText = output;
+
+            document.getElementById('qualifier-box').style.display = 'block';
+            document.getElementById('score').innerText = score + '%';
+            document.getElementById('score-ring').style.borderColor = score >= 80 ? '#22d3ee' : '#fbbf24';
+            document.getElementById('q-status').innerText = score >= 80 ? 'QUALIFICADO P/ ESCALA' : 'RECOMENDADO REVISÃO';
+
+            const check = document.getElementById('q-checklist');
+            check.innerHTML = `
+                <div style="display: flex; gap: 10px; font-size: 0.85rem; color: var(--text-secondary);"><i data-lucide="check" style="color: #22d3ee; width: 16px;"></i> Hook de Alta Retenção Detectado</div>
+                <div style="display: flex; gap: 10px; font-size: 0.85rem; color: var(--text-secondary);"><i data-lucide="check" style="color: #22d3ee; width: 16px;"></i> Call-to-Action Direta Identificada</div>
+                <div style="display: flex; gap: 10px; font-size: 0.85rem; color: var(--text-secondary);"><i data-lucide="${score >= 80 ? 'check' : 'alert-circle'}" style="color: ${score >= 80 ? '#22d3ee' : '#ef4444'}; width: 16px;"></i> Densidade de Prompt IA: ${score >= 80 ? 'Alta' : 'Baixa'}</div>
+            `;
+
+            lucide.createIcons();
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Pro | Discovery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="crown"></i>
+                <span>META ROBO PRO</span>
+            </div>
+            <ul class="stepper">
+                <li class="step-item active" onclick="irPara(1)"><div class="step-info"><span class="step-label">Passo 01</span><span class="step-title">Discovery & Benchmarking</span></div></li>
+                <li class="step-item" onclick="irPara(2)"><div class="step-info"><span class="step-label">Passo 02</span><span class="step-title">Diagnóstico de Impacto</span></div></li>
+                <li class="step-item" onclick="irPara(3)"><div class="step-info"><span class="step-label">Passo 03</span><span class="step-title">Estratégia de Posicionamento</span></div></li>
+                <li class="step-item" onclick="irPara(4)"><div class="step-info"><span class="step-label">Passo 04</span><span class="step-title">Tática & Cronograma</span></div></li>
+                <li class="step-item" onclick="irPara(5)"><div class="step-info"><span class="step-label">Passo 05</span><span class="step-title">Fábrica & Qualificação</span></div></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 3rem;">
+                <h1 style="color: var(--accent-gold);">01. Discovery & Benchmarking</h1>
+                <p style="color: var(--text-secondary);">Mapeie o estado atual do perfil e parametrizze com o benchmark de elite do nicho.</p>
+            </header>
+
+            <div class="glass-card" style="padding: 3rem; max-width: 900px; border-color: var(--accent-gold);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Nicho de Especialidade</label>
+                        <select id="nicho" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; padding: 15px; border-radius: 12px; width: 100%; margin-top: 10px;">
+                            <option value="delivery">🍕 Delivery / Gastronomia</option>
+                            <option value="estetica">🩺 Saúde / Estética / Alto Ticket</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Link Atual do Perfil</label>
+                        <input type="text" id="link" placeholder="Ex: @seu_perfil" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; padding: 15px; border-radius: 12px; width: 100%; margin-top: 10px;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Bio Atual ou Proposta</label>
+                    <textarea id="bio" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; padding: 15px; border-radius: 12px; width: 100%; margin-top: 10px; height: 100px;" placeholder="O que o perfil diz atualmente?"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 3rem;">
+                    <label style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Volume Aproximado de Posts</label>
+                    <input type="number" id="posts" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; padding: 15px; border-radius: 12px; width: 100%; margin-top: 10px;">
+                </div>
+
+                <button class="btn-primary" onclick="salvarDiscovery()" style="background: var(--gradient-gold); border: none; padding: 18px 40px; border-radius: 16px; color: #000; font-weight: 800; cursor: pointer; font-size: 1rem;">
+                    SALVAR & BUSCAR BENCHMARK
+                </button>
+            </div>
+
+            <div id="benchmark-view" style="display: none; margin-top: 4rem; animation: slideUp 0.6s ease-out;">
+                <h2 style="margin-bottom: 2rem; color: var(--accent-cyan);">Parâmetro de Elite Encontrado:</h2>
+                <div class="glass-card" style="padding: 2.5rem; border-color: var(--accent-cyan);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h3 id="b-title" style="font-size: 1.5rem; margin-bottom: 15px;">-</h3>
+                            <div id="b-bio" style="white-space: pre-wrap; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;"></div>
+                        </div>
+                        <div style="background: rgba(34, 211, 238, 0.1); padding: 15px; border-radius: 16px; text-align: center;">
+                            <span style="font-size: 0.7rem; color: var(--accent-cyan); font-weight: 800;">VIBE DOS ATIVOS</span>
+                            <div id="b-vibe" style="margin-top: 10px; font-weight: 700;">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="proximoPasso(1)" style="margin-top: 3rem; background: var(--accent-gold); color: black; border: none; padding: 15px 30px; border-radius: 12px; font-weight: 800; cursor: pointer;">
+                    AVANÇAR PARA DIAGNÓSTICO 📋
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function salvarDiscovery() {
+            const nicho = document.getElementById('nicho').value;
+            const bio = document.getElementById('bio').value;
+            const link = document.getElementById('link').value;
+            const posts = document.getElementById('posts').value;
+
+            if(!bio) { alert('Mestre, preciso da Bio para analisar!'); return; }
+
+            roboEngine.updateProject({
+                nicho: nicho,
+                client_profile: { bio, link, posts: parseInt(posts) }
+            });
+
+            roboEngine.calculateDiagnosis();
+
+            const benchmark = roboEngine.state.projectData.benchmark;
+            document.getElementById('b-title').innerText = benchmark.title;
+            document.getElementById('b-bio').innerText = benchmark.profile.bio;
+            document.getElementById('b-vibe').innerText = benchmark.profile.vibe;
+            
+            document.getElementById('benchmark-view').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

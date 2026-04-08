@@ -1,0 +1,18 @@
+# Arquivos do Sistema e Temporários
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Diretórios Gemini/Antigravity (pessoais)
+.gemini/
+antigravity/
+brain/
+logs/
+tmp/
+
+# Dependências (se houver futuramente)
+node_modules/
+.env
+
+# Arquivos de log
+*.log

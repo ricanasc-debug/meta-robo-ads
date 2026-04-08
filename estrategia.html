@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Pro | Estratégia</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="crown"></i>
+                <span>META ROBO PRO</span>
+            </div>
+            <ul class="stepper">
+                <li class="step-item done" onclick="irPara(1)"><div class="step-info"><span class="step-label">Passo 01</span><span class="step-title">Discovery & Benchmarking</span></div></li>
+                <li class="step-item done" onclick="irPara(2)"><div class="step-info"><span class="step-label">Passo 02</span><span class="step-title">Diagnóstico de Impacto</span></div></li>
+                <li class="step-item active" onclick="irPara(3)"><div class="step-info"><span class="step-label">Passo 03</span><span class="step-title">Estratégia de Posicionamento</span></div></li>
+                <li class="step-item" onclick="irPara(4)"><div class="step-info"><span class="step-label">Passo 04</span><span class="step-title">Tática & Cronograma</span></div></li>
+                <li class="step-item" onclick="irPara(5)"><div class="step-info"><span class="step-label">Passo 05</span><span class="step-title">Fábrica & Qualificação</span></div></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 3rem;">
+                <h1 style="color: var(--accent-gold);">03. Estratégia de Posicionamento</h1>
+                <p style="color: var(--text-secondary);">Definição dos pilares que sustentarão sua autoridade e atrairão clientes de elite.</p>
+            </header>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                
+                <div class="glass-card" style="padding: 2.5rem; border-color: var(--accent-cyan); position: relative;">
+                    <div style="background: rgba(34, 211, 238, 0.1); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                        <i data-lucide="layers" style="color: var(--accent-cyan);"></i>
+                    </div>
+                    <h4>Pilar 01: Autoridade</h4>
+                    <p id="p-aut" style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 15px;"></p>
+                </div>
+
+                <div class="glass-card" style="padding: 2.5rem; border-color: var(--accent-gold); position: relative;">
+                    <div style="background: rgba(251, 191, 36, 0.1); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                        <i data-lucide="heart" style="color: var(--accent-gold);"></i>
+                    </div>
+                    <h4>Pilar 02: Desejo</h4>
+                    <p id="p-des" style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 15px;"></p>
+                </div>
+
+                <div class="glass-card" style="padding: 2.5rem; border-color: var(--accent-blue); position: relative;">
+                    <div style="background: rgba(59, 130, 246, 0.1); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                        <i data-lucide="message-square" style="color: var(--accent-blue);"></i>
+                    </div>
+                    <h4>Pilar 03: Quebra de Objeção</h4>
+                    <p id="p-obj" style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 15px;"></p>
+                </div>
+
+            </div>
+
+            <div class="glass-card" style="margin-top: 3rem; padding: 2.5rem;">
+                <h4 style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;"><i data-lucide="zap" style="color: var(--accent-cyan);"></i> Tom de Voz Prescrito:</h4>
+                <div id="p-vibe" style="font-size: 1.25rem; font-weight: 700; color: white;">-</div>
+            </div>
+
+            <button onclick="proximoPasso(3)" style="margin-top: 4rem; background: var(--gradient-gold); color: black; border: none; padding: 18px 40px; border-radius: 16px; font-weight: 800; cursor: pointer; font-size: 1rem;">
+                GERAR CRONOGRAMA TÁTICO <i data-lucide="calendar" style="width: 20px; vertical-align: middle; margin-left: 10px;"></i>
+            </button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const state = roboEngine.state;
+            const b = state.projectData.benchmark;
+
+            if(state.projectData.nicho === 'delivery') {
+                document.getElementById('p-aut').innerText = "Mostrar o volume de pedidos, feedbacks de satisfação e 'Certificações de Sabor' (se houver).";
+                document.getElementById('p-des').innerText = "Conteúdo 'Food Porn' focado em texturas, queijo derretendo, hamburguer montado. Desperte o rugir do estômago.";
+                document.getElementById('p-obj').innerText = "Tempo de entrega, áreas de frete e facilidade de pagamento (Pix/Boleto/Cartão).";
+                document.getElementById('p-vibe').innerText = "Rápido, Urbano, Irresistível e Confiável.";
+            } else {
+                document.getElementById('p-aut').innerText = "Depoimentos 'High-End', Bastidores da Clínica e participação em congressos/cursos de elite.";
+                document.getElementById('p-des').innerText = "Resultados sutis, elegância nos procedimentos, cuidado estético e hospitalidade.";
+                document.getElementById('p-obj').innerText = "Segurança do procedimento, tempo de recuperação e facilidade de agendamento VIP.";
+                document.getElementById('p-vibe').innerText = b.profile.vibe;
+            }
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

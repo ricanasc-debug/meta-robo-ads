@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Pro | Planejador</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="crown"></i>
+                <span>META ROBO PRO</span>
+            </div>
+            <ul class="stepper">
+                <li class="step-item done" onclick="irPara(1)"><div class="step-info"><span class="step-label">Passo 01</span><span class="step-title">Discovery & Benchmarking</span></div></li>
+                <li class="step-item done" onclick="irPara(2)"><div class="step-info"><span class="step-label">Passo 02</span><span class="step-title">Diagnóstico de Impacto</span></div></li>
+                <li class="step-item done" onclick="irPara(3)"><div class="step-info"><span class="step-label">Passo 03</span><span class="step-title">Estratégia de Posicionamento</span></div></li>
+                <li class="step-item active" onclick="irPara(4)"><div class="step-info"><span class="step-label">Passo 04</span><span class="step-title">Tática & Cronograma</span></div></li>
+                <li class="step-item" onclick="irPara(5)"><div class="step-info"><span class="step-label">Passo 05</span><span class="step-title">Fábrica & Qualificação</span></div></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 3rem;">
+                <h1 style="color: var(--accent-cyan);">04. Tática & Cronograma</h1>
+                <p style="color: var(--text-secondary);">Execução 15 a 30 dias: transformando a estratégia em cronograma de ação real.</p>
+            </header>
+
+            <div class="glass-card" style="padding: 2.5rem; margin-bottom: 3rem; border-color: var(--accent-gold);">
+                <div id="planner_grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px;">
+                    <!-- Gerado via JS -->
+                </div>
+            </div>
+
+            <div id="action-tip" class="glass-card" style="padding: 2rem; border-color: var(--accent-blue);">
+                <h4 style="display: flex; align-items: center; gap: 10px; color: var(--accent-blue);"><i data-lucide="zap"></i> RECOMENDAÇÃO TÁTICA:</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px;">Poste pelo menos 3 Reels por semana focados no Pilar 02 (Desejo) para atrair tráfego frio. Use o Pilar 01 (Autoridade) nos stories diariamente.</p>
+            </div>
+
+            <button onclick="proximoPasso(4)" style="margin-top: 4rem; background: var(--gradient-gold); color: black; border: none; padding: 18px 40px; border-radius: 16px; font-weight: 800; cursor: pointer; font-size: 1rem;">
+                IR PARA FÁBRICA DE CRIATIVOS & QUALIFICAÇÃO <i data-lucide="clapperboard" style="width: 20px; vertical-align: middle; margin-left: 10px;"></i>
+            </button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('planner_grid');
+            const pillars = ['AUTORIDADE', 'DESEJO', 'OBJEÇÃO', 'VENDAS', 'EDUCACIONAL'];
+            
+            let content = "";
+            for(let i=1; i<=15; i++) {
+                const pillar = pillars[i % pillars.length];
+                const color = pillar === 'AUTORIDADE' ? '#22d3ee' : (pillar === 'DESEJO' ? '#fbbf24' : '#3b82f6');
+                
+                content += `
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center;">
+                        <span style="font-size: 0.65rem; color: var(--text-secondary); font-weight: 800;">DIA ${i}</span>
+                        <div style="font-size: 0.75rem; font-weight: 900; color: ${color}; margin-top: 5px;">${pillar}</div>
+                        <i data-lucide="${pillar === 'VENDAS' ? 'shopping-cart' : 'video'}" style="width: 14px; color: var(--text-secondary); margin-top: 10px;"></i>
+                    </div>
+                `;
+            }
+            grid.innerHTML = content;
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Pro | Diagnóstico</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="crown"></i>
+                <span>META ROBO PRO</span>
+            </div>
+            <ul class="stepper">
+                <li class="step-item done" onclick="irPara(1)"><div class="step-info"><span class="step-label">Passo 01</span><span class="step-title">Discovery & Benchmarking</span></div></li>
+                <li class="step-item active" onclick="irPara(2)"><div class="step-info"><span class="step-label">Passo 02</span><span class="step-title">Diagnóstico de Impacto</span></div></li>
+                <li class="step-item" onclick="irPara(3)"><div class="step-info"><span class="step-label">Passo 03</span><span class="step-title">Estratégia de Posicionamento</span></div></li>
+                <li class="step-item" onclick="irPara(4)"><div class="step-info"><span class="step-label">Passo 04</span><span class="step-title">Tática & Cronograma</span></div></li>
+                <li class="step-item" onclick="irPara(5)"><div class="step-info"><span class="step-label">Passo 05</span><span class="step-title">Fábrica & Qualificação</span></div></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 3rem;">
+                <h1 style="color: var(--accent-cyan);">02. Diagnóstico de Impacto</h1>
+                <p style="color: var(--text-secondary);">Análise técnica das lacunas detectadas em relação ao parâmetro profissional.</p>
+            </header>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                
+                <div class="glass-card" style="padding: 3rem; border-color: var(--accent-cyan); text-align: center;">
+                    <h4 style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 800; letter-spacing: 2px;">Veredito Profissional</h4>
+                    <div id="d-verdict" style="font-size: 2rem; font-weight: 800; margin: 20px 0; color: white;">-</div>
+                    <div id="d-score-circle" style="width: 120px; height: 120px; border-radius: 50%; border: 8px solid var(--step-todo); margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; color: var(--accent-cyan);">
+                        <span id="d-score">0%</span>
+                    </div>
+                    <p id="d-msg" style="margin-top: 25px; font-size: 0.9rem; color: var(--text-secondary);"></p>
+                </div>
+
+                <div class="glass-card" style="padding: 3rem; border-color: var(--accent-gold);">
+                    <h4 style="font-size: 0.7rem; color: var(--accent-gold); text-transform: uppercase; font-weight: 800; letter-spacing: 2px;">Gaps de Conversão Detectados</h4>
+                    <ul id="d-gaps" style="list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 15px;"></ul>
+                </div>
+
+            </div>
+
+            <button onclick="proximoPasso(2)" style="margin-top: 4rem; background: var(--gradient-blue); color: white; border: none; padding: 18px 40px; border-radius: 16px; font-weight: 800; cursor: pointer; font-size: 1rem; box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);">
+                DEFINIR ESTRATÉGIA DE POSICIONAMENTO <i data-lucide="shield-check" style="width: 20px; vertical-align: middle; margin-left: 10px;"></i>
+            </button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const diag = roboEngine.state.projectData.diagnosis;
+            const score = diag.score;
+
+            document.getElementById('d-verdict').innerText = diag.verdict;
+            document.getElementById('d-score').innerText = score + '%';
+            document.getElementById('d-score-circle').style.borderColor = score < 50 ? '#ef4444' : (score < 80 ? '#fbbf24' : '#22d3ee');
+            
+            const gapsList = document.getElementById('d-gaps');
+            diag.gaps.forEach(gap => {
+                const li = document.createElement('li');
+                li.style.display = 'flex';
+                li.style.gap = '15px';
+                li.style.color = 'var(--text-secondary)';
+                li.style.fontSize = '0.9rem';
+                li.innerHTML = `<i data-lucide="alert-circle" style="color: #ef4444; width: 18px; flex-shrink: 0;"></i> ${gap}`;
+                gapsList.appendChild(li);
+            });
+
+            document.getElementById('d-msg').innerText = score < 50 
+                ? "Seu perfil é um 'vazamento' de lucro. Antes de investir 1 real em anúncios, precisamos reformar a base."
+                : "Você tem o básico, mas falta o 'brilho' profissional que converte curiosos em clientes de alto ticket.";
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

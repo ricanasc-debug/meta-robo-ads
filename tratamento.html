@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Ads Pro | Plano de Tratamento</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="bot"></i>
+                <span>META ROBO ADS PRO</span>
+            </div>
+            
+            <ul class="stepper">
+                <li class="step-item done" onclick="irPara(1)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 01</span>
+                        <span class="step-title">Diagnóstico 360°</span>
+                    </div>
+                </li>
+                <li class="step-item active" onclick="irPara(2)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 02</span>
+                        <span class="step-title">Plano de Tratamento</span>
+                    </div>
+                </li>
+                <li class="step-item" onclick="irPara(3)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 03</span>
+                        <span class="step-title">Fábrica de Criativos</span>
+                    </div>
+                </li>
+                <li class="step-item" onclick="irPara(4)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 04</span>
+                        <span class="step-title">Gestão de Tráfego</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border);">
+                <div class="nav-item" onclick="location.href='index.html'" style="display:flex; align-items:center; gap:10px; padding:1rem; cursor:pointer; color:var(--text-secondary);">
+                    <i data-lucide="home" style="width:18px;"></i>
+                    <span style="font-size:0.9rem;">ROADMAP</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="global-context-bar" class="glass-card" style="display: flex; margin-bottom: 2rem; padding: 1rem; border-color: var(--accent-blue); background: rgba(0, 124, 240, 0.05);">
+                <div style="display: flex; gap: 30px; font-size: 0.9rem; align-items: center;">
+                    <span style="display:flex; align-items:center; gap:8px;"><i data-lucide="target" style="width:16px;"></i> NICHO: <b id="ctx-nicho">-</b></span>
+                    <span style="display:flex; align-items:center; gap:8px;"><i data-lucide="activity" style="width:16px;"></i> STATUS: <b id="ctx-verdict">-</b></span>
+                </div>
+            </div>
+
+            <header class="header">
+                <h1 style="font-family:'Outfit'; font-size:2.5rem; margin-bottom:0.5rem;">Plano de Tratamento Estratégico</h1>
+                <p style="color:var(--text-secondary); font-size:1.1rem;">Não basta anunciar. Aqui estão os passos técnicos para preparar o terreno para o lucro.</p>
+            </header>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                <div class="treatment-steps">
+                    <h2 style="margin-bottom:1.5rem;">Prescrição do Robô</h2>
+                    <div id="treatment-list" class="treatment-list">
+                        <!-- Gerado via JS -->
+                    </div>
+                </div>
+
+                <div class="treatment-summary">
+                    <div class="glass-card" style="border-color: var(--accent-pink);">
+                        <h3 style="color: var(--accent-pink); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                            <i data-lucide="alert-triangle"></i> ATENÇÃO
+                        </h3>
+                        <p id="treatment-warning" style="font-size: 0.9rem; color: var(--text-secondary);"></p>
+                    </div>
+                    
+                    <button class="btn-premium" onclick="proximoPasso(2)" style="margin-top: 2rem; background: var(--gradient-linear); width: 100%; border:none; border-radius:12px; color:white; padding:1.2rem; font-weight:700; cursor:pointer;">
+                        PREPARAR CRIATIVOS ➡️
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const state = roboEngine.state;
+            const list = document.getElementById('treatment-list');
+            const warning = document.getElementById('treatment-warning');
+            const tags = state.projectData.diagnosis.tags;
+
+            let steps = [];
+
+            // Lógica de Geração de Tratamento baseada em Tags
+            if(tags.includes('#PerfilFrio')) {
+                steps.push({
+                    title: "Quebrar o Gelo Visual",
+                    desc: "O perfil parece abandonado ou puramente técnico. Adicione pelo menos 3 roteiros humanizados (Dica: Use a Fábrica de Criativos no passo 3)."
+                });
+            }
+
+            if(tags.includes('#SemCTA')) {
+                steps.push({
+                    title: "Instalação de Célula de Venda",
+                    desc: "Seu link na Bio está inativo ou confuso. Mude para um link direto de WhatsApp ou Cardápio digital IMEDIATAMENTE."
+                });
+            }
+
+            if(tags.includes('#BioRasa')) {
+                steps.push({
+                    title: "Reforma de Posicionamento",
+                    desc: "Aplique a Bio Prescrita na auditoria. Você precisa dizer claramente QUAL problema você resolve."
+                });
+            }
+
+            // Tratamento Base por Nicho
+            if(state.projectData.nicho === 'delivery') {
+                steps.push({
+                    title: "Aquecimento de Pixel (Food Porn)",
+                    desc: "Grave 5 vídeos curtos mostrando a textura do seu alimento. Isso reduzirá seu custo por clique em até 40%."
+                });
+                warning.innerText = "IMPORTANTE: Não rode anúncios de delivery sem ter um link de cardápio rápido. O cliente de fome não espera em formulários.";
+            } else {
+                steps.push({
+                    title: "Injeção de Autoridade (Destaques)",
+                    desc: "Crie 3 destaques fixos: 'Quem Somos', 'Nossos Cases' e 'Dúvidas Frequentes'. Sem isso, o tráfego será desperdiçado."
+                });
+                warning.innerText = "AVISO: Serviços de alto ticket precisam de confiança. Anúncios diretos sem prova social no perfil costumam ter ROI negativo.";
+            }
+
+            // Renderiza
+            list.innerHTML = steps.map((s, i) => `
+                <div class="glass-card" style="margin-bottom: 1.5rem; display: flex; gap: 20px; align-items: flex-start;">
+                    <div style="background: var(--step-todo); color: var(--accent-cyan); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;">
+                        ${i+1}
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 5px; font-size: 1.1rem;">${s.title}</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">${s.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

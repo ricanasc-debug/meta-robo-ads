@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Agency OS | Elite v4</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://lucide.dev/favicon.ico">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="agency-wrapper">
+        <!-- Sidebar Command Center -->
+        <aside class="sidebar-pro">
+            <div class="logo-wrapper">
+                <div class="logo-orb"></div>
+                <span>META ROBO AGENCY</span>
+            </div>
+
+            <nav class="nav-pro">
+                <div class="nav-group-label">CONSULTORIA PRO</div>
+                <div class="nav-item-pro active" onclick="switchModule('analysis')" data-step="1">
+                    <i data-lucide="layers"></i> <span>01. Discovery Audit</span>
+                </div>
+                <div class="nav-item-pro" onclick="switchModule('benchmark')" data-step="2">
+                    <i data-lucide="crosshair"></i> <span>02. Success Bench</span>
+                </div>
+                <div class="nav-item-pro" onclick="switchModule('diagnosis')" data-step="3">
+                    <i data-lucide="activity"></i> <span>03. Technical Health</span>
+                </div>
+                <div class="nav-item-pro" onclick="switchModule('strategy')" data-step="4">
+                    <i data-lucide="shield"></i> <span>04. Authority Roadmap</span>
+                </div>
+                <div class="nav-item-pro" onclick="switchModule('planner')" data-step="5">
+                    <i data-lucide="calendar"></i> <span>05. Masterplan 30-90D</span>
+                </div>
+                
+                <div class="nav-group-label" style="margin-top: 2rem;">PRODUÇÃO ADS</div>
+                <div class="nav-item-pro" onclick="switchModule('creative')" data-step="6">
+                    <i data-lucide="wand-2"></i> <span>06. Prompt Factory</span>
+                </div>
+                <div class="nav-item-pro" onclick="switchModule('qualifier')" data-step="7">
+                    <i data-lucide="check-circle-2"></i> <span>07. Ad Qualifier</span>
+                </div>
+                <div class="nav-item-pro" onclick="switchModule('setup')" data-step="8">
+                    <i data-lucide="settings"></i> <span>08. Meta Setup</span>
+                </div>
+                <div class="nav-item-pro" onclick="switchModule('guide')" data-step="9" style="border:1px solid var(--accent-gold); margin-top:2rem; background:rgba(212, 175, 55, 0.05);">
+                    <i data-lucide="graduation-cap" style="color:var(--accent-gold);"></i> <span style="color:var(--accent-gold);">09. Guia do Mestre</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="project-indicator">
+                    <div class="indicator-dot"></div>
+                    <span id="active-project-name">Sem Projeto Ativo</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace-pro">
+            <header class="header-pro">
+                <div class="project-path">WORKSPACE / <span id="current-step-label">DISCOVERY AUDIT</span></div>
+                <div class="andromeda-badge">ANDROMEDA ENGINE PRO</div>
+            </header>
+
+            <div id="module-container" class="module-area">
+                <!-- Modules will be injected here via script.js -->
+                <div id="welcome-view" class="view-panel active">
+                    <div class="hero-agency">
+                        <h1>Agência Meta Robo <span>Elite OS</span></h1>
+                        <p>O nível de profundidade que seu cliente exige. Transformamos diagnósticos rasos em estratégias de autoridade imbatíveis.</p>
+                        <button class="btn-elite" onclick="switchModule('analysis')">INICIAR NOVA CONSULTORIA</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Analyst Panel (Right) -->
+        <aside class="ai-panel-pro">
+            <div class="ai-header">
+                <i data-lucide="cpu"></i> ANALISTA IA
+            </div>
+            <div id="ai-feedback" class="ai-content">
+                Selecione um módulo para iniciar a análise estratégica profunda. O robô irá parametrizar cada dado inserido.
+            </div>
+            <div class="ai-score-card">
+                <div class="score-lbl">CONVERSION SCORE</div>
+                <div class="score-val" id="global-score">0%</div>
+                <div class="score-bar"><div class="score-fill" id="global-score-bar" style="width: 0%;"></div></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modals / Overlays if needed -->
+    <div id="overlay" class="overlay"></div>
+
+    <div id="printable-report"></div>
+    <script src="script.js"></script>
+    <script>
+        // Initial Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

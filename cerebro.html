@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Robo Ads Pro | Cérebro Meta</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .knowledge-list { display: flex; flex-direction: column; gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+        .knowledge-item { background: var(--card-bg); border: 1px solid var(--border); padding: 1.5rem; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 20px; }
+        .knowledge-item:hover { border-color: var(--accent-blue); background: rgba(255,255,255,0.05); transform: translateX(10px); }
+        .item-icon { width: 50px; height: 50px; background: rgba(0, 124, 240, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--accent-blue); }
+        .item-info h4 { margin-top: 0; margin-bottom: 5px; }
+        .item-info p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }
+        .version-badge { margin-left: auto; background: var(--border); padding: 4px 10px; border-radius: 10px; font-size: 0.75rem; color: var(--text-secondary); }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="bot"></i>
+                <span>META ROBO ADS PRO</span>
+            </div>
+            
+            <ul class="stepper">
+                <li class="step-item" onclick="irPara(1)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 01</span>
+                        <span class="step-title">Diagnóstico 360°</span>
+                    </div>
+                </li>
+                <li class="step-item" onclick="irPara(2)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 02</span>
+                        <span class="step-title">Plano de Tratamento</span>
+                    </div>
+                </li>
+                <li class="step-item" onclick="irPara(3)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 03</span>
+                        <span class="step-title">Fábrica de Criativos</span>
+                    </div>
+                </li>
+                <li class="step-item" onclick="irPara(4)">
+                    <div class="step-info">
+                        <span class="step-label">Passo 04</span>
+                        <span class="step-title">Gestão de Tráfego</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border);">
+                <div class="nav-item" onclick="location.href='index.html'" style="display:flex; align-items:center; gap:10px; padding:1rem; cursor:pointer; color:var(--text-secondary);">
+                    <i data-lucide="home" style="width:18px;"></i>
+                    <span style="font-size:0.9rem;">ROADMAP</span>
+                </div>
+                <div class="nav-item active" style="display:flex; align-items:center; gap:10px; padding:1rem; cursor:pointer; color:var(--text-primary);">
+                    <i data-lucide="brain" style="width:18px;"></i>
+                    <span style="font-size:0.9rem;">CÉREBRO</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+             <div id="global-context-bar" class="glass-card" style="display: flex; margin-bottom: 2rem; padding: 1rem; border-color: var(--accent-blue); background: rgba(0, 124, 240, 0.05);">
+                <div style="display: flex; gap: 30px; font-size: 0.9rem; align-items: center;">
+                    <span style="display:flex; align-items:center; gap:8px;"><i data-lucide="target" style="width:16px;"></i> NICHO: <b id="ctx-nicho">-</b></span>
+                </div>
+            </div>
+
+            <header class="header">
+                <h1>Cérebro Meta: Base de Conhecimento</h1>
+                <p>Repositório técnico de estratégias validadas pela IA Andromeda.</p>
+            </header>
+
+            <div style="max-width: 900px; margin: 0 auto 2rem auto;">
+                <div class="glass-card" style="padding: 1rem; display: flex; align-items: center; gap: 15px;">
+                    <i data-lucide="search" style="color: var(--text-secondary);"></i>
+                    <input type="text" id="knowledge-search" placeholder="Buscar por nicho ou técnica..." style="background:transparent; border:none; color:white; width:100%;" onkeyup="filterKnowledge()">
+                </div>
+            </div>
+
+            <div class="knowledge-list">
+                 <div class="knowledge-item" onclick="window.open('cerebro/fundamentos_meta.md')" data-title="fundamentos infraestrutura contingencia bm pixel capi">
+                    <i data-lucide="settings-2" class="item-icon"></i>
+                    <div class="item-info">
+                        <h4>Fundamentos e Infraestrutura</h4>
+                        <p>Contingência, BM, Pixel e CAPI oficial.</p>
+                    </div>
+                </div>
+
+                <div class="knowledge-item" onclick="window.open('cerebro/estrategias_campanha.md')" data-title="estrategias campanha otimizacao andromeda abo cbo" style="border-color: var(--accent-blue);">
+                    <i data-lucide="map" class="item-icon" style="color: var(--accent-blue)"></i>
+                    <div class="item-info">
+                        <h4>Estratégias de Campanha</h4>
+                        <p>Otimização Andromeda, ABO vs CBO e Funis.</p>
+                    </div>
+                </div>
+
+                <div class="knowledge-item" onclick="window.open('cerebro/guia_nichos.md')" data-title="guia nichos roi lucrativo" style="border-color: var(--accent-pink);">
+                    <i data-lucide="target" class="item-icon" style="color: var(--accent-pink)"></i>
+                    <div class="item-info">
+                        <h4>Guia de Nichos & ROI</h4>
+                        <p>Onde focar para lucro imediato em 2025.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function filterKnowledge() {
+            const input = document.getElementById('knowledge-search').value.toLowerCase();
+            const items = document.querySelectorAll('.knowledge-item');
+            items.forEach(item => {
+                const tags = item.getAttribute('data-title');
+                item.style.display = tags.includes(input) ? 'flex' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
